@@ -1,0 +1,3 @@
+model,accuracy,precision,recall,f1_score,test_loss,correct_predictions,total_samples
+MLP,97.98,97.99,97.96,97.97,0.072,9798,10000
+CNN,99.31,99.3,99.3,99.3,0.0246,9931,10000

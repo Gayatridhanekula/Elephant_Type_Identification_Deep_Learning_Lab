@@ -1,0 +1,23 @@
+{
+    "models": {
+        "MLP": {
+            "accuracy": 97.98,
+            "test_loss": 0.072,
+            "precision": 97.99,
+            "recall": 97.96,
+            "f1_score": 97.97,
+            "correct_predictions": 9798,
+            "total_samples": 10000
+        },
+        "CNN": {
+            "accuracy": 99.31,
+            "test_loss": 0.0246,
+            "precision": 99.3,
+            "recall": 99.3,
+            "f1_score": 99.3,
+            "correct_predictions": 9931,
+            "total_samples": 10000
+        }
+    },
+    "best_model_by_accuracy": "CNN"
+}
