@@ -1,0 +1,203 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dataset Explorer | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.dataset-page { color: var(--text,#f1f5ff); }
+.dataset-heading { margin-bottom: 25px; }
+.dataset-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.dataset-heading p { color: var(--muted,#91a1bd); }
+.dataset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.dataset-card,.dataset-panel {
+    background: var(--surface,#101a2c);
+    border: 1px solid var(--border,rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 20px;
+}
+.dataset-card small { color: var(--muted,#91a1bd); }
+.dataset-card h2 { font-size: 28px; margin: 12px 0 5px; }
+.dataset-panel { margin-top: 20px; }
+.dataset-panel h2 { font-size: 19px; margin-top: 0; }
+.dataset-path {
+    padding: 13px;
+    border-radius: 9px;
+    background: var(--surface2,#162238);
+    overflow-wrap: anywhere;
+}
+.dataset-bar {
+    height: 13px;
+    background: #26354a;
+    overflow: hidden;
+    border-radius: 12px;
+    display: flex;
+    margin: 16px 0;
+}
+.dataset-african { background: #9565ff; }
+.dataset-asian { background: #28c9df; }
+.dataset-legend {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: var(--muted,#91a1bd);
+}
+.dataset-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.dataset-message { color: var(--muted,#91a1bd); }
+</style>
+
+<div class="dataset-page">
+
+    <div class="dataset-heading">
+        <p class="section-eyebrow">DATA MANAGEMENT</p>
+        <h1>Dataset Explorer</h1>
+        <p>Explore the African and Asian elephant image dataset used in model training and testing.</p>
+    </div>
+
+    <div class="dataset-grid">
+
+        <div class="dataset-card">
+            <small>Total Images</small>
+            <h2 id="totalImages">--</h2>
+            <p>Images detected in dataset</p>
+        </div>
+
+        <div class="dataset-card">
+            <small>African Elephant</small>
+            <h2 id="africanImages">--</h2>
+            <p>Images in African class folders</p>
+        </div>
+
+        <div class="dataset-card">
+            <small>Asian Elephant</small>
+            <h2 id="asianImages">--</h2>
+            <p>Images in Asian class folders</p>
+        </div>
+
+        <div class="dataset-card">
+            <small>Number of Classes</small>
+            <h2 id="classCount">2</h2>
+            <p>African and Asian</p>
+        </div>
+
+    </div>
+
+    <div class="dataset-panel">
+        <h2>Dataset Location</h2>
+        <p class="dataset-path" id="datasetPath">Loading dataset location...</p>
+    </div>
+
+    <div class="dataset-panel">
+        <h2>Class Distribution</h2>
+
+        <div class="dataset-bar">
+            <div id="africanBar" class="dataset-african" style="width:0%"></div>
+            <div id="asianBar" class="dataset-asian" style="width:0%"></div>
+        </div>
+
+        <div class="dataset-legend">
+            <span>
+                <span class="dataset-dot dataset-african"></span>
+                African
+                <strong id="africanPercentage">0%</strong>
+            </span>
+
+            <span>
+                <span class="dataset-dot dataset-asian"></span>
+                Asian
+                <strong id="asianPercentage">0%</strong>
+            </span>
+        </div>
+    </div>
+
+    <div class="dataset-panel">
+        <h2>Dataset Information</h2>
+        <p id="datasetMessage" class="dataset-message">
+            Retrieving dataset information from Flask API...
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const message = document.getElementById("datasetMessage");
+
+    try {
+
+        const response = await fetch("/api/dataset");
+
+        if (!response.ok) {
+            throw new Error("Dataset API returned an error.");
+        }
+
+        const data = await response.json();
+
+        const african = Number(data.classes?.African || 0);
+        const asian = Number(data.classes?.Asian || 0);
+        const total = Number(data.total_images || 0);
+
+        const africanPercentage = total
+            ? african / total * 100
+            : 0;
+
+        const asianPercentage = total
+            ? asian / total * 100
+            : 0;
+
+        document.getElementById("totalImages").textContent =
+            total.toLocaleString();
+
+        document.getElementById("africanImages").textContent =
+            african.toLocaleString();
+
+        document.getElementById("asianImages").textContent =
+            asian.toLocaleString();
+
+        document.getElementById("classCount").textContent =
+            (data.class_names || []).length;
+
+        document.getElementById("datasetPath").textContent =
+            data.dataset_path || "Dataset path unavailable";
+
+        document.getElementById("africanBar").style.width =
+            africanPercentage + "%";
+
+        document.getElementById("asianBar").style.width =
+            asianPercentage + "%";
+
+        document.getElementById("africanPercentage").textContent =
+            africanPercentage.toFixed(2) + "%";
+
+        document.getElementById("asianPercentage").textContent =
+            asianPercentage.toFixed(2) + "%";
+
+        message.textContent = total
+            ? "Dataset information successfully retrieved from the project dataset directory."
+            : "No images were found. Verify the configured dataset directory and its African/Asian class folders.";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+});
+</script>
+{% endblock %}

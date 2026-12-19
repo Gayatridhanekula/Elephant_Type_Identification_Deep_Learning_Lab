@@ -1,10 +1,153 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}NLP Laboratory | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.nlp-page { color: var(--text,#f1f5ff); }
+.nlp-heading { margin-bottom: 25px; }
+.nlp-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.nlp-heading p { color: var(--muted,#91a1bd); }
+.nlp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.nlp-card,.nlp-panel {
+    background: var(--surface,#101a2c);
+    border: 1px solid var(--border,rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 20px;
+}
+.nlp-card h3 { margin: 0 0 10px; }
+.nlp-card p,.nlp-panel p { color: var(--muted,#91a1bd); }
+.nlp-panel { margin-top: 20px; }
+.nlp-panel h2 { font-size: 19px; margin-top: 0; }
+.nlp-note {
+    background: var(--surface2,#162238);
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+.nlp-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(52,211,153,.12);
+    color: #34d399;
+    font-size: 12px;
+}
+.nlp-status { color: var(--muted,#91a1bd); }
+</style>
+
+<div class="nlp-page">
+
+    <div class="nlp-heading">
+        <p class="section-eyebrow">SEQUENCE LEARNING WORKSPACE</p>
+        <h1>NLP Laboratory</h1>
+        <p>Explore recurrent neural network architectures and natural language processing concepts.</p>
+    </div>
+
+    <div class="nlp-grid">
+
+        <div class="nlp-card">
+            <span class="nlp-tag">Architecture</span>
+            <h3>RNN</h3>
+            <p>Recurrent neural networks process sequential information using hidden states.</p>
+        </div>
+
+        <div class="nlp-card">
+            <span class="nlp-tag">Architecture</span>
+            <h3>GRU</h3>
+            <p>Gated Recurrent Units use update and reset gates to learn sequential patterns.</p>
+        </div>
+
+        <div class="nlp-card">
+            <span class="nlp-tag">Architecture</span>
+            <h3>LSTM</h3>
+            <p>Long Short-Term Memory networks use cell states and gates to learn long-range dependencies.</p>
+        </div>
+
+        <div class="nlp-card">
+            <span class="nlp-tag">Architecture</span>
+            <h3>Transformer</h3>
+            <p>Transformer models use attention mechanisms to process sequence relationships.</p>
+        </div>
+
+    </div>
+
+    <div class="nlp-panel">
+        <h2>Natural Language Processing Concepts</h2>
+
+        <div class="nlp-note">
+            <h3>1. Text Preprocessing</h3>
+            <p>Preparing text for machine learning using normalization, tokenization and cleaning.</p>
+        </div>
+
+        <div class="nlp-note">
+            <h3>2. Tokenization</h3>
+            <p>Dividing sentences into smaller units such as words or subwords.</p>
+        </div>
+
+        <div class="nlp-note">
+            <h3>3. Word Embeddings</h3>
+            <p>Representing words as numerical vectors that capture semantic relationships.</p>
+        </div>
+
+        <div class="nlp-note">
+            <h3>4. Sequence Modeling</h3>
+            <p>Learning relationships between tokens in a sequence using recurrent or attention-based architectures.</p>
+        </div>
+    </div>
+
+    <div class="nlp-panel">
+        <h2>Elephant Project Connection</h2>
+        <p>Your elephant classification project also includes GRU and LSTM architectures. These models are displayed in the project as trained classification models, not as proof of a separate NLP training experiment.</p>
+        <div id="nlpStatus" class="nlp-status">
+            Checking elephant model availability...
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const status = document.getElementById("nlpStatus");
+
+    try {
+
+        const response = await fetch("/api/models");
+
+        if (!response.ok) {
+            throw new Error("Could not retrieve model status.");
+        }
+
+        const models = await response.json();
+
+        const recurrentModels = ["GRU", "LSTM"];
+
+        const available = recurrentModels.filter(
+            name => models[name] && models[name].status === "Loaded"
+        );
+
+        status.textContent =
+            "Elephant project recurrent models loaded: " +
+            available.length + " / 2 (" +
+            (available.length ? available.join(", ") : "None") + ").";
+
+    } catch (error) {
+
+        status.textContent = error.message;
+
+    }
+
+});
+</script>
+{% endblock %}

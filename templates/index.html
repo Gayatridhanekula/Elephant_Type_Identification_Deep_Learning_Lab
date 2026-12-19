@@ -1,10 +1,118 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <p class="section-eyebrow">WELCOME TO YOUR LAB</p>
+        <h1>Deep Learning Laboratory</h1>
+        <p class="welcome-description">
+            Explore, train, evaluate and compare deep learning models
+            through an interactive PyTorch workspace.
+        </p>
+    </div>
+
+    <div class="welcome-icon">🧠</div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Laboratory Overview</h2>
+        <p>Your complete deep learning workspace</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon purple">🐘</div>
+        <p>Elephant Models</p>
+        <h2>7</h2>
+        <span>Image classification models</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">📝</div>
+        <p>NLP Models</p>
+        <h2>3</h2>
+        <span>LSTM, GRU and Transformer</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">⚡</div>
+        <p>Basic Experiments</p>
+        <h2>3</h2>
+        <span>AND, OR and XOR</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">📊</div>
+        <p>Learning Framework</p>
+        <h2>PyTorch</h2>
+        <span>Deep learning environment</span>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Explore Your Laboratory</h2>
+        <p>Select a module to explore its models and experiments.</p>
+    </div>
+</div>
+
+<div class="module-grid">
+
+    <a href="{{ url_for('elephant') }}" class="module-card">
+        <div class="module-icon">🐘</div>
+        <h3>Elephant Classification</h3>
+        <p>Classify African and Asian elephants using seven deep learning models.</p>
+        <span class="module-link">Explore Module →</span>
+    </a>
+
+    <a href="{{ url_for('nlp') }}" class="module-card">
+        <div class="module-icon">📝</div>
+        <h3>NLP Laboratory</h3>
+        <p>Explore text classification using LSTM, GRU and Transformer models.</p>
+        <span class="module-link">Explore Module →</span>
+    </a>
+
+    <a href="{{ url_for('comparison') }}" class="module-card">
+        <div class="module-icon">📊</div>
+        <h3>Model Comparison</h3>
+        <p>Compare model accuracy, loss and evaluation performance.</p>
+        <span class="module-link">Explore Module →</span>
+    </a>
+
+    <a href="{{ url_for('experiments') }}" class="module-card">
+        <div class="module-icon">🧪</div>
+        <h3>Experiments</h3>
+        <p>Explore perceptron AND/OR gates and MLP XOR experiments.</p>
+        <span class="module-link">Explore Module →</span>
+    </a>
+
+    <a href="{{ url_for('prediction') }}" class="module-card">
+        <div class="module-icon">🔍</div>
+        <h3>Prediction Center</h3>
+        <p>Upload an image and explore model predictions.</p>
+        <span class="module-link">Explore Module →</span>
+    </a>
+
+</div>
+
+<div class="notice-panel">
+    <div class="notice-icon">💡</div>
+    <div>
+        <h3>Research Workspace</h3>
+        <p>
+            This laboratory brings together image classification,
+            natural language processing, model evaluation and
+            fundamental neural network experiments.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

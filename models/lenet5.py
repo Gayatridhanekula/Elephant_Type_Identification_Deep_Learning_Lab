@@ -22,6 +22,10 @@ class LeNet5(nn.Module):
             nn.AvgPool2d(kernel_size=2, stride=2)
         )
 
+        # Convert feature maps to 5 x 5
+        # Supports both 32x32 and 224x224 input images
+        self.adaptive_pool = nn.AdaptiveAvgPool2d((5, 5))
+
         self.classifier = nn.Sequential(
             nn.Linear(16 * 5 * 5, 120),
             nn.Tanh(),
@@ -33,9 +37,15 @@ class LeNet5(nn.Module):
         )
 
     def forward(self, x):
+
         x = self.features(x)
+
+        x = self.adaptive_pool(x)
+
         x = torch.flatten(x, 1)
+
         x = self.classifier(x)
+
         return x
 
 
@@ -48,17 +58,19 @@ if __name__ == "__main__":
 
     model = LeNet5(num_classes=2)
 
-    # Create one sample image of size 32 x 32
+    # Test with 32x32 input
     sample_input = torch.randn(1, 3, 32, 32)
-
-    # Pass the sample image through the model
     output = model(sample_input)
 
-    print("PyTorch Version:", torch.__version__)
-    print("\nModel Architecture:")
-    print(model)
+    print("\n32x32 Input Shape:", sample_input.shape)
+    print("32x32 Output Shape:", output.shape)
 
-    print("\nInput Shape:", sample_input.shape)
-    print("Output Shape:", output.shape)
+    # Test with 224x224 input
+    sample_input = torch.randn(1, 3, 224, 224)
+    output = model(sample_input)
+
+    print("\n224x224 Input Shape:", sample_input.shape)
+    print("224x224 Output Shape:", output.shape)
 
     print("\nLeNet-5 model execution completed!")
+

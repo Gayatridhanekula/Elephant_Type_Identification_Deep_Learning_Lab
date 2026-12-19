@@ -1,10 +1,308 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Prediction Center | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.prediction-page { color: var(--text, #f1f5ff); }
+.prediction-heading { margin-bottom: 25px; }
+.prediction-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.prediction-heading p { color: var(--muted, #91a1bd); }
+.prediction-panel {
+    background: var(--surface, #101a2c);
+    border: 1px solid var(--border, rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 22px;
+    margin: 20px 0;
+}
+.prediction-upload {
+    border: 2px dashed rgba(148,163,184,.35);
+    border-radius: 14px;
+    padding: 35px 20px;
+    text-align: center;
+}
+.prediction-upload input {
+    display: block;
+    max-width: 100%;
+    margin: 18px auto;
+}
+.prediction-button {
+    border: 0;
+    padding: 12px 24px;
+    border-radius: 9px;
+    background: linear-gradient(120deg,#9565ff,#4c8dff);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+.prediction-button:disabled { opacity: .5; cursor: not-allowed; }
+.prediction-preview {
+    display: none;
+    max-width: 300px;
+    max-height: 260px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+.prediction-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.prediction-result {
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--surface2,#162238);
+    border: 1px solid var(--border,rgba(148,163,184,.14));
+}
+.prediction-result h3 { margin: 0 0 12px; }
+.prediction-result strong { font-size: 22px; }
+.prediction-result p { color: var(--muted,#91a1bd); }
+.prediction-bar {
+    height: 8px;
+    background: #273449;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+.prediction-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg,#9565ff,#28c9df);
+}
+.prediction-message { color: var(--muted,#91a1bd); margin-top: 15px; }
+.prediction-error { color: #f87171; }
+.prediction-success { color: #34d399; }
+</style>
+
+<div class="prediction-page">
+
+    <div class="prediction-heading">
+        <p class="section-eyebrow">AI INFERENCE WORKSPACE</p>
+        <h1>Prediction Center</h1>
+        <p>Upload an elephant image and compare predictions from the available trained models.</p>
+    </div>
+
+    <div class="prediction-panel">
+
+        <h2>Upload Elephant Image</h2>
+
+        <form id="predictionForm">
+
+            <div class="prediction-upload">
+
+                <h3>Select an elephant photograph</h3>
+
+                <p>Supported image formats: JPG, JPEG, PNG, BMP and WEBP. Maximum size: 10 MB.</p>
+
+                <input
+                    type="file"
+                    id="elephantImage"
+                    name="elephant_image"
+                    accept="image/*"
+                    required
+                >
+
+                <img
+                    id="imagePreview"
+                    class="prediction-preview"
+                    alt="Selected elephant image preview"
+                >
+
+                <button
+                    type="submit"
+                    class="prediction-button"
+                    id="predictButton"
+                >
+                    Run All Available Models
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="predictionMessage" class="prediction-message">
+            Select an image to begin.
+        </p>
+
+    </div>
+
+    <div class="prediction-panel">
+
+        <h2>Model Prediction Results</h2>
+
+        <p>Each result is produced by an individually loaded PyTorch model.</p>
+
+        <div id="predictionResults" class="prediction-results">
+            <p>Prediction results will appear here after image upload.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("predictionForm");
+    const fileInput = document.getElementById("elephantImage");
+    const preview = document.getElementById("imagePreview");
+    const button = document.getElementById("predictButton");
+    const message = document.getElementById("predictionMessage");
+    const resultsContainer = document.getElementById("predictionResults");
+
+    fileInput.addEventListener("change", function () {
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+            preview.style.display = "none";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            message.textContent = "Please select a valid image file.";
+            message.className = "prediction-message prediction-error";
+            fileInput.value = "";
+            preview.style.display = "none";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            message.textContent = "Image must be smaller than 10 MB.";
+            message.className = "prediction-message prediction-error";
+            fileInput.value = "";
+            preview.style.display = "none";
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+        message.textContent = "Image selected. Ready for prediction.";
+        message.className = "prediction-message";
+    });
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+            message.textContent = "Please select an elephant image.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("elephant_image", file);
+
+        button.disabled = true;
+        button.textContent = "Analyzing Image...";
+
+        message.textContent = "Running predictions using available models...";
+        message.className = "prediction-message";
+
+        resultsContainer.innerHTML = "";
+
+        try {
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.error) {
+                throw new Error(data.error || "Prediction failed.");
+            }
+
+            Object.entries(data.results).forEach(([modelName, result]) => {
+
+                const card = document.createElement("div");
+                card.className = "prediction-result";
+
+                const heading = document.createElement("h3");
+                heading.textContent = modelName;
+                card.appendChild(heading);
+
+                if (result.error) {
+                    const errorText = document.createElement("p");
+                    errorText.textContent = result.error;
+                    card.appendChild(errorText);
+                    resultsContainer.appendChild(card);
+                    return;
+                }
+
+                const prediction = document.createElement("strong");
+                prediction.textContent = result.prediction;
+                card.appendChild(prediction);
+
+                const confidence = document.createElement("p");
+                confidence.textContent =
+                    "Confidence: " + result.confidence + "%";
+                card.appendChild(confidence);
+
+                const african = document.createElement("p");
+                african.textContent =
+                    "African: " + result.african_probability + "%";
+                card.appendChild(african);
+
+                const africanBar = document.createElement("div");
+                africanBar.className = "prediction-bar";
+
+                const africanFill = document.createElement("span");
+                africanFill.style.width =
+                    result.african_probability + "%";
+
+                africanBar.appendChild(africanFill);
+                card.appendChild(africanBar);
+
+                const asian = document.createElement("p");
+                asian.textContent =
+                    "Asian: " + result.asian_probability + "%";
+                card.appendChild(asian);
+
+                const asianBar = document.createElement("div");
+                asianBar.className = "prediction-bar";
+
+                const asianFill = document.createElement("span");
+                asianFill.style.width =
+                    result.asian_probability + "%";
+
+                asianBar.appendChild(asianFill);
+                card.appendChild(asianBar);
+
+                resultsContainer.appendChild(card);
+            });
+
+            message.textContent =
+                "Prediction completed. Models successfully used: " +
+                data.models_used + " / 7.";
+
+            message.className = "prediction-message prediction-success";
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.className = "prediction-message prediction-error";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Run All Available Models";
+
+        }
+
+    });
+
+});
+</script>
+{% endblock %}

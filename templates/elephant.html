@@ -1,10 +1,318 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+﻿{% extends "base.html" %}
+
+{% block title %}Elephant AI Dashboard | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.elephant-page {
+    color: #e8edf8;
+    padding: 8px 0 30px;
+}
+
+.elephant-heading {
+    margin-bottom: 25px;
+}
+
+.elephant-heading h1 {
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.elephant-heading p {
+    color: #9aaac2;
+    font-size: 14px;
+}
+
+.elephant-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.elephant-stat {
+    background: #111d30;
+    border: 1px solid #26364d;
+    border-radius: 15px;
+    padding: 21px;
+}
+
+.elephant-stat span {
+    color: #9aaac2;
+    font-size: 13px;
+}
+
+.elephant-stat h2 {
+    font-size: 27px;
+    margin-top: 10px;
+    color: #c2a5ff;
+}
+
+.elephant-section-title {
+    font-size: 21px;
+    margin: 25px 0 17px;
+}
+
+.elephant-model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 17px;
+}
+
+.elephant-model-card {
+    background: #111d30;
+    border: 1px solid #26364d;
+    border-radius: 15px;
+    padding: 21px;
+    transition: .2s ease;
+}
+
+.elephant-model-card:hover {
+    transform: translateY(-4px);
+    border-color: #9270ed;
+}
+
+.elephant-model-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #29264f;
+    border-radius: 12px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.elephant-model-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.elephant-model-card p {
+    color: #9aaac2;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.elephant-model-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #26364d;
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+.elephant-model-status.loaded {
+    background: #123b32;
+    color: #6ee7b7;
+}
+
+.elephant-model-status.unavailable {
+    background: #482329;
+    color: #fca5a5;
+}
+
+.elephant-notice {
+    background: #171d39;
+    border: 1px solid #383568;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 25px;
+    color: #c8c9ed;
+}
+
+.elephant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.elephant-actions a {
+    text-decoration: none;
+    background: #7653d6;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.elephant-actions a:hover {
+    background: #9270ed;
+}
+
+@media(max-width: 600px) {
+    .elephant-heading h1 {
+        font-size: 23px;
+    }
+}
+</style>
+
+<div class="elephant-page">
+
+    <div class="elephant-heading">
+        <h1>Elephant AI Dashboard</h1>
+        <p>
+            Explore seven deep learning architectures for
+            African and Asian elephant classification.
+        </p>
+    </div>
+
+    <div class="elephant-summary">
+
+        <div class="elephant-stat">
+            <span>Total Deep Learning Models</span>
+            <h2 id="elephant-total-models">7</h2>
+        </div>
+
+        <div class="elephant-stat">
+            <span>Successfully Loaded</span>
+            <h2 id="elephant-loaded-models">Loading...</h2>
+        </div>
+
+        <div class="elephant-stat">
+            <span>Classification Classes</span>
+            <h2>2</h2>
+        </div>
+
+        <div class="elephant-stat">
+            <span>Compute Device</span>
+            <h2 id="elephant-device">CPU</h2>
+        </div>
+
+    </div>
+
+    <h2 class="elephant-section-title">Available Deep Learning Models</h2>
+
+    <div class="elephant-model-grid" id="elephant-model-grid">
+
+        <div class="elephant-model-card">
+            <div class="elephant-model-icon">🧠</div>
+            <h3>Loading Models...</h3>
+            <p>Retrieving model information from Flask.</p>
+        </div>
+
+    </div>
+
+    <div class="elephant-notice">
+        <strong>Classification Information</strong>
+        <p>
+            The laboratory uses CNN, LeNet-5, AlexNet, VGG16,
+            ResNet18, GRU and LSTM architectures to classify
+            elephant images into African and Asian categories.
+        </p>
+    </div>
+
+    <div class="elephant-actions">
+        <a href="{{ url_for('dataset') }}">Explore Dataset</a>
+        <a href="{{ url_for('comparison') }}">Compare Models</a>
+        <a href="{{ url_for('prediction') }}">Open Prediction Center</a>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const grid = document.getElementById("elephant-model-grid");
+
+    fetch("{{ url_for('api_models') }}")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not retrieve model information.");
+            }
+            return response.json();
+        })
+        .then(models => {
+
+            grid.innerHTML = "";
+
+            const names = Object.keys(models);
+            let loadedCount = 0;
+
+            const icons = {
+                "CNN": "🧠",
+                "LeNet-5": "🔬",
+                "AlexNet": "⚡",
+                "VGG16": "🧩",
+                "ResNet18": "🏗️",
+                "GRU": "🔄",
+                "LSTM": "📈"
+            };
+
+            names.forEach(name => {
+
+                const model = models[name];
+                const loaded = model.status === "Loaded";
+
+                if (loaded) {
+                    loadedCount++;
+                }
+
+                const card = document.createElement("div");
+                card.className = "elephant-model-card";
+
+                const icon = document.createElement("div");
+                icon.className = "elephant-model-icon";
+                icon.textContent = icons[name] || "🤖";
+
+                const heading = document.createElement("h3");
+                heading.textContent = name;
+
+                const accuracy = document.createElement("p");
+                accuracy.textContent =
+                    "Recorded Accuracy: " + model.accuracy + "%";
+
+                const status = document.createElement("span");
+                status.className = "elephant-model-status " +
+                    (loaded ? "loaded" : "unavailable");
+
+                status.textContent = model.status;
+
+                card.appendChild(icon);
+                card.appendChild(heading);
+                card.appendChild(accuracy);
+                card.appendChild(status);
+
+                grid.appendChild(card);
+            });
+
+            document.getElementById("elephant-total-models").textContent =
+                names.length;
+
+            document.getElementById("elephant-loaded-models").textContent =
+                loadedCount + " / " + names.length;
+        })
+        .catch(error => {
+            grid.innerHTML = "";
+
+            const message = document.createElement("p");
+            message.textContent = error.message;
+            message.style.color = "#fca5a5";
+
+            grid.appendChild(message);
+        });
+
+    fetch("{{ url_for('api_status') }}")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("elephant-device").textContent =
+                data.device || "CPU";
+        })
+        .catch(() => {
+            document.getElementById("elephant-device").textContent = "CPU";
+        });
+
+});
+</script>
+
+{% endblock %}

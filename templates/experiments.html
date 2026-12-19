@@ -1,10 +1,259 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Training Experiments | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.experiment-page { color: var(--text, #f1f5ff); }
+.experiment-heading { margin-bottom: 25px; }
+.experiment-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.experiment-heading p { color: var(--muted, #91a1bd); }
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.experiment-card, .experiment-panel {
+    background: var(--surface, #101a2c);
+    border: 1px solid var(--border, rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 20px;
+}
+.experiment-card small { color: var(--muted, #91a1bd); }
+.experiment-card h2 { margin: 12px 0 5px; font-size: 27px; }
+.experiment-panel { margin-top: 20px; }
+.experiment-panel h2 { font-size: 19px; margin-top: 0; }
+.experiment-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 13px;
+}
+.experiment-item {
+    padding: 16px;
+    background: var(--surface2, #162238);
+    border-radius: 11px;
+}
+.experiment-item h3 { margin: 0 0 8px; font-size: 16px; }
+.experiment-item p { color: var(--muted, #91a1bd); margin: 5px 0; }
+.experiment-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(52,211,153,.12);
+    color: #34d399;
+    font-size: 12px;
+}
+.experiment-image {
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: #080d19;
+}
+.experiment-message { color: var(--muted, #91a1bd); }
+</style>
+
+<div class="experiment-page">
+
+    <div class="experiment-heading">
+        <p class="section-eyebrow">RESEARCH WORKSPACE</p>
+        <h1>Training Experiments</h1>
+        <p>Explore the completed deep learning experiments, training histories and generated graphs.</p>
+    </div>
+
+    <div class="experiment-grid">
+        <div class="experiment-card">
+            <small>Basic Logic Experiments</small>
+            <h2>3</h2>
+            <p>AND, OR and XOR</p>
+        </div>
+
+        <div class="experiment-card">
+            <small>Elephant Architectures</small>
+            <h2>7</h2>
+            <p>CNN, LeNet-5, AlexNet, VGG16, ResNet18, GRU and LSTM</p>
+        </div>
+
+        <div class="experiment-card">
+            <small>MNIST Architectures</small>
+            <h2>2</h2>
+            <p>Multilayer Perceptron and CNN</p>
+        </div>
+
+        <div class="experiment-card">
+            <small>Training Framework</small>
+            <h2>PyTorch</h2>
+            <p>Deep learning implementation</p>
+        </div>
+    </div>
+
+    <div class="experiment-panel">
+        <h2>Completed Experiments</h2>
+
+        <div class="experiment-list">
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Completed</span>
+                <h3>Perceptron</h3>
+                <p>Fundamental artificial neuron experiment.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Completed</span>
+                <h3>AND Gate</h3>
+                <p>Binary logic classification using a perceptron.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Completed</span>
+                <h3>OR Gate</h3>
+                <p>Binary OR logic implementation.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Completed</span>
+                <h3>XOR using MLP</h3>
+                <p>Multilayer network for nonlinear classification.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>MNIST MLP</h3>
+                <p>Handwritten digit classification using a multilayer perceptron.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>MNIST CNN</h3>
+                <p>Convolutional neural network for digit recognition.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant CNN</h3>
+                <p>African and Asian elephant image classification.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant LeNet-5</h3>
+                <p>Classic convolutional architecture.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant AlexNet</h3>
+                <p>Deep convolutional architecture.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant VGG16</h3>
+                <p>VGG architecture for elephant classification.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant ResNet18</h3>
+                <p>Residual learning architecture.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant GRU</h3>
+                <p>Recurrent neural network architecture.</p>
+            </div>
+
+            <div class="experiment-item">
+                <span class="experiment-tag">Trained</span>
+                <h3>Elephant LSTM</h3>
+                <p>Long short-term memory architecture.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="experiment-panel">
+        <h2>MNIST Training Graphs</h2>
+        <p class="experiment-message">Graphs generated by your MNIST training and evaluation scripts.</p>
+
+        <div class="experiment-list">
+            <div class="experiment-item">
+                <h3>MLP Training History</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='mnist_mlp_training_graph.png') }}"
+                     alt="MNIST MLP training graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>CNN Training History</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='mnist_cnn_training_graph.png') }}"
+                     alt="MNIST CNN training graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>Model Comparison</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='mnist_model_comparison.png') }}"
+                     alt="MNIST model comparison graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>Loss Comparison</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='mnist_model_loss_comparison.png') }}"
+                     alt="MNIST loss comparison graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>Confusion Matrices</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='mnist_model_confusion_matrices.png') }}"
+                     alt="MNIST confusion matrices">
+            </div>
+        </div>
+    </div>
+
+    <div class="experiment-panel">
+        <h2>Elephant Model Training Graphs</h2>
+        <p class="experiment-message">Available graph files from your project root.</p>
+
+        <div class="experiment-list">
+            <div class="experiment-item">
+                <h3>AlexNet Training</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='alexnet_training_graph.png') }}"
+                     alt="AlexNet training graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>GRU Training</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='gru_training_graph.png') }}"
+                     alt="GRU training graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>ResNet18 Training</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='resnet18_training_graph.png') }}"
+                     alt="ResNet18 training graph">
+            </div>
+
+            <div class="experiment-item">
+                <h3>VGG16 Training</h3>
+                <img class="experiment-image"
+                     src="{{ url_for('graphs', filename='vgg16_training_graph.png') }}"
+                     alt="VGG16 training graph">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

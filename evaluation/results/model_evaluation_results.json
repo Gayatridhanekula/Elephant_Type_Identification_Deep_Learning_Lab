@@ -1,0 +1,198 @@
+[
+    {
+        "model": "CNN",
+        "testing_images": 189,
+        "correct_predictions": 121,
+        "accuracy": 64.02,
+        "confusion_matrix": [
+            [
+                71,
+                26
+            ],
+            [
+                42,
+                50
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 62.83,
+                "recall": 73.2,
+                "f1_score": 67.62
+            },
+            "Asian": {
+                "precision": 65.79,
+                "recall": 54.35,
+                "f1_score": 59.52
+            }
+        }
+    },
+    {
+        "model": "LeNet-5",
+        "testing_images": 189,
+        "correct_predictions": 117,
+        "accuracy": 61.9,
+        "confusion_matrix": [
+            [
+                47,
+                50
+            ],
+            [
+                22,
+                70
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 68.12,
+                "recall": 48.45,
+                "f1_score": 56.63
+            },
+            "Asian": {
+                "precision": 58.33,
+                "recall": 76.09,
+                "f1_score": 66.04
+            }
+        }
+    },
+    {
+        "model": "AlexNet",
+        "testing_images": 189,
+        "correct_predictions": 121,
+        "accuracy": 64.02,
+        "confusion_matrix": [
+            [
+                46,
+                51
+            ],
+            [
+                17,
+                75
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 73.02,
+                "recall": 47.42,
+                "f1_score": 57.5
+            },
+            "Asian": {
+                "precision": 59.52,
+                "recall": 81.52,
+                "f1_score": 68.81
+            }
+        }
+    },
+    {
+        "model": "VGG16",
+        "testing_images": 189,
+        "correct_predictions": 97,
+        "accuracy": 51.32,
+        "confusion_matrix": [
+            [
+                97,
+                0
+            ],
+            [
+                92,
+                0
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 51.32,
+                "recall": 100.0,
+                "f1_score": 67.83
+            },
+            "Asian": {
+                "precision": 0,
+                "recall": 0.0,
+                "f1_score": 0
+            }
+        }
+    },
+    {
+        "model": "ResNet18",
+        "testing_images": 189,
+        "correct_predictions": 119,
+        "accuracy": 62.96,
+        "confusion_matrix": [
+            [
+                63,
+                34
+            ],
+            [
+                36,
+                56
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 63.64,
+                "recall": 64.95,
+                "f1_score": 64.29
+            },
+            "Asian": {
+                "precision": 62.22,
+                "recall": 60.87,
+                "f1_score": 61.54
+            }
+        }
+    },
+    {
+        "model": "GRU",
+        "testing_images": 189,
+        "correct_predictions": 128,
+        "accuracy": 67.72,
+        "confusion_matrix": [
+            [
+                79,
+                18
+            ],
+            [
+                43,
+                49
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 64.75,
+                "recall": 81.44,
+                "f1_score": 72.15
+            },
+            "Asian": {
+                "precision": 73.13,
+                "recall": 53.26,
+                "f1_score": 61.64
+            }
+        }
+    },
+    {
+        "model": "LSTM",
+        "testing_images": 189,
+        "correct_predictions": 110,
+        "accuracy": 58.2,
+        "confusion_matrix": [
+            [
+                74,
+                23
+            ],
+            [
+                56,
+                36
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 56.92,
+                "recall": 76.29,
+                "f1_score": 65.2
+            },
+            "Asian": {
+                "precision": 61.02,
+                "recall": 39.13,
+                "f1_score": 47.68
+            }
+        }
+    }
+]

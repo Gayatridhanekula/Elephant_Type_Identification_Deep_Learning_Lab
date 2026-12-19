@@ -12,3 +12,7 @@ __pycache__/
 
 # Uploaded images
 static/uploads/
+
+# Dashboard backups
+dashboard_backup_before_integration/
+app_before_modern_dashboard.py

@@ -1,10 +1,208 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Model Comparison | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.comparison-page { color: var(--text, #f1f5ff); }
+.comparison-heading { margin-bottom: 25px; }
+.comparison-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.comparison-heading p { color: var(--muted, #91a1bd); }
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.comparison-card, .comparison-panel {
+    background: var(--surface, #101a2c);
+    border: 1px solid var(--border, rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 20px;
+}
+.comparison-card small { color: var(--muted, #91a1bd); }
+.comparison-card h2 { margin: 12px 0 4px; font-size: 27px; }
+.comparison-panel { margin-top: 20px; overflow-x: auto; }
+.comparison-panel h2 { font-size: 19px; margin-top: 0; }
+.comparison-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+.comparison-table th, .comparison-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, rgba(148,163,184,.14));
+}
+.comparison-table th { color: var(--muted, #91a1bd); }
+.comparison-status { color: #34d399; }
+.comparison-error { color: #f87171; }
+.comparison-loading { color: var(--muted, #91a1bd); }
+</style>
+
+<div class="comparison-page">
+
+    <div class="comparison-heading">
+        <p class="section-eyebrow">MODEL ANALYTICS</p>
+        <h1>Model Comparison</h1>
+        <p>Compare the performance and availability of all seven elephant classification models.</p>
+    </div>
+
+    <div class="comparison-grid">
+        <div class="comparison-card">
+            <small>Total Models</small>
+            <h2 id="totalModels">7</h2>
+            <span>Registered elephant models</span>
+        </div>
+
+        <div class="comparison-card">
+            <small>Loaded Models</small>
+            <h2 id="loadedModels">--</h2>
+            <span>Successfully initialized</span>
+        </div>
+
+        <div class="comparison-card">
+            <small>Best Reported Accuracy</small>
+            <h2 id="bestAccuracy">--</h2>
+            <span id="bestModel">Waiting for results</span>
+        </div>
+    </div>
+
+    <div class="comparison-panel">
+        <h2>Elephant Model Performance</h2>
+        <p class="comparison-loading" id="comparisonMessage">
+            Loading model evaluation information...
+        </p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="comparisonTableBody">
+                <tr>
+                    <td colspan="3">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="comparison-panel">
+        <h2>Accuracy Comparison</h2>
+        <canvas id="comparisonChart" height="110"></canvas>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const message = document.getElementById("comparisonMessage");
+    const tableBody = document.getElementById("comparisonTableBody");
+
+    try {
+        const response = await fetch("/api/evaluation");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve model evaluation.");
+        }
+
+        const data = await response.json();
+        const entries = Object.entries(data);
+
+        if (!entries.length) {
+            throw new Error("No model evaluation data is available.");
+        }
+
+        const loaded = entries.filter(
+            ([name, model]) => model.status === "Loaded"
+        ).length;
+
+        const best = entries.reduce((previous, current) =>
+            current[1].accuracy > previous[1].accuracy
+                ? current
+                : previous
+        );
+
+        document.getElementById("totalModels").textContent = entries.length;
+        document.getElementById("loadedModels").textContent = loaded;
+        document.getElementById("bestAccuracy").textContent =
+            Number(best[1].accuracy).toFixed(2) + "%";
+        document.getElementById("bestModel").textContent =
+            best[0] + " — highest reported accuracy";
+
+        tableBody.innerHTML = "";
+
+        entries.forEach(([name, model]) => {
+            const row = document.createElement("tr");
+
+            const modelCell = document.createElement("td");
+            modelCell.textContent = name;
+
+            const accuracyCell = document.createElement("td");
+            accuracyCell.textContent =
+                Number(model.accuracy).toFixed(2) + "%";
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = model.status;
+            statusCell.className =
+                model.status === "Loaded"
+                    ? "comparison-status"
+                    : "comparison-error";
+
+            row.append(modelCell, accuracyCell, statusCell);
+            tableBody.appendChild(row);
+        });
+
+        message.textContent =
+            "Model information loaded from the application evaluation API.";
+
+        if (window.Chart) {
+            new Chart(document.getElementById("comparisonChart"), {
+                type: "bar",
+                data: {
+                    labels: entries.map(([name]) => name),
+                    datasets: [{
+                        label: "Reported Accuracy (%)",
+                        data: entries.map(([, model]) => model.accuracy),
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "#cbd5e1"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: "#cbd5e1" },
+                            grid: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { color: "#cbd5e1" }
+                        }
+                    }
+                }
+            });
+        }
+
+    } catch (error) {
+        message.textContent = error.message;
+        tableBody.innerHTML =
+            '<tr><td colspan="3">Could not load comparison data. Check that Flask is running.</td></tr>';
+    }
+
+});
+</script>
+{% endblock %}

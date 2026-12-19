@@ -1,0 +1,377 @@
+
+{% extends "base.html" %}
+
+{% block title %}MNIST Laboratory | Deep Learning Lab{% endblock %}
+
+{% block content %}
+
+<style>
+.mnist-page { color: var(--text,#f1f5ff); }
+.mnist-heading { margin-bottom: 25px; }
+.mnist-heading h1 { font-size: 30px; margin: 0 0 8px; }
+.mnist-heading p { color: var(--muted,#91a1bd); }
+.mnist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.mnist-card,.mnist-panel {
+    background: var(--surface,#101a2c);
+    border: 1px solid var(--border,rgba(148,163,184,.14));
+    border-radius: 15px;
+    padding: 20px;
+}
+.mnist-card small { color: var(--muted,#91a1bd); }
+.mnist-card h2 { font-size: 27px; margin: 12px 0 5px; }
+.mnist-panel { margin-top: 20px; }
+.mnist-panel h2 { font-size: 19px; margin-top: 0; }
+.mnist-model-grid,.mnist-graph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 16px;
+}
+.mnist-model,.mnist-graph {
+    background: var(--surface2,#162238);
+    border-radius: 12px;
+    padding: 16px;
+}
+.mnist-model h3,.mnist-graph h3 { margin-top: 0; }
+.mnist-model p { color: var(--muted,#91a1bd); }
+.mnist-table { width: 100%; border-collapse: collapse; }
+.mnist-table th,.mnist-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border,rgba(148,163,184,.14));
+}
+.mnist-table th { color: var(--muted,#91a1bd); }
+.mnist-graph img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #080d19;
+}
+.mnist-upload {
+    border: 2px dashed rgba(148,163,184,.35);
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px;
+}
+.mnist-upload input { margin: 15px auto; max-width: 100%; display: block; }
+.mnist-button {
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: linear-gradient(120deg,#9565ff,#4c8dff);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+.mnist-button:disabled { opacity: .5; }
+.mnist-preview {
+    display: none;
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 15px auto;
+}
+.mnist-result {
+    background: var(--surface2,#162238);
+    padding: 18px;
+    border-radius: 12px;
+}
+.mnist-result strong { font-size: 26px; }
+.mnist-message { color: var(--muted,#91a1bd); }
+.mnist-error { color: #f87171; }
+.mnist-success { color: #34d399; }
+.mnist-availability { color: #34d399; }
+</style>
+
+<div class="mnist-page">
+
+    <div class="mnist-heading">
+        <p class="section-eyebrow">HANDWRITTEN DIGIT RECOGNITION</p>
+        <h1>MNIST Laboratory</h1>
+        <p>Explore and test your trained Multilayer Perceptron and Convolutional Neural Network.</p>
+    </div>
+
+    <div class="mnist-grid">
+        <div class="mnist-card">
+            <small>MLP Test Accuracy</small>
+            <h2>{{ "%.2f"|format(evaluation.get("MLP", {}).get("accuracy", 0) * 100 if evaluation.get("MLP", {}).get("accuracy", 0) <= 1 else evaluation.get("MLP", {}).get("accuracy", 0)) }}%</h2>
+            <p>Multilayer Perceptron</p>
+        </div>
+
+        <div class="mnist-card">
+            <small>CNN Test Accuracy</small>
+            <h2>{{ "%.2f"|format(evaluation.get("CNN", {}).get("accuracy", 0) * 100 if evaluation.get("CNN", {}).get("accuracy", 0) <= 1 else evaluation.get("CNN", {}).get("accuracy", 0)) }}%</h2>
+            <p>Convolutional Neural Network</p>
+        </div>
+
+        <div class="mnist-card">
+            <small>MLP Test Samples</small>
+            <h2>{{ evaluation.get("MLP", {}).get("total_samples", 0) }}</h2>
+            <p>Evaluation dataset</p>
+        </div>
+
+        <div class="mnist-card">
+            <small>CNN Test Samples</small>
+            <h2>{{ evaluation.get("CNN", {}).get("total_samples", 0) }}</h2>
+            <p>Evaluation dataset</p>
+        </div>
+    </div>
+
+    <div class="mnist-panel">
+        <h2>Model Availability</h2>
+        <div class="mnist-model-grid">
+            {% for name, status in model_status.items() %}
+            <div class="mnist-model">
+                <h3>{{ name }}</h3>
+                <p class="mnist-availability">{{ status }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="mnist-panel">
+        <h2>Evaluation Metrics</h2>
+        <div style="overflow-x:auto;">
+            <table class="mnist-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>MLP</th>
+                        <th>CNN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Accuracy</td>
+                        <td>{{ "%.2f"|format(evaluation.get("MLP", {}).get("accuracy", 0) * 100 if evaluation.get("MLP", {}).get("accuracy", 0) <= 1 else evaluation.get("MLP", {}).get("accuracy", 0)) }}%</td>
+                        <td>{{ "%.2f"|format(evaluation.get("CNN", {}).get("accuracy", 0) * 100 if evaluation.get("CNN", {}).get("accuracy", 0) <= 1 else evaluation.get("CNN", {}).get("accuracy", 0)) }}%</td>
+                    </tr>
+                    <tr>
+                        <td>Macro Precision</td>
+                        <td>{{ "%.4f"|format(evaluation.get("MLP", {}).get("macro_precision", 0)) }}</td>
+                        <td>{{ "%.4f"|format(evaluation.get("CNN", {}).get("macro_precision", 0)) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Macro Recall</td>
+                        <td>{{ "%.4f"|format(evaluation.get("MLP", {}).get("macro_recall", 0)) }}</td>
+                        <td>{{ "%.4f"|format(evaluation.get("CNN", {}).get("macro_recall", 0)) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Macro F1 Score</td>
+                        <td>{{ "%.4f"|format(evaluation.get("MLP", {}).get("macro_f1_score", 0)) }}</td>
+                        <td>{{ "%.4f"|format(evaluation.get("CNN", {}).get("macro_f1_score", 0)) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Test Loss</td>
+                        <td>{{ evaluation.get("MLP", {}).get("test_loss", 0) }}</td>
+                        <td>{{ evaluation.get("CNN", {}).get("test_loss", 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Correct Predictions</td>
+                        <td>{{ evaluation.get("MLP", {}).get("correct_predictions", 0) }}</td>
+                        <td>{{ evaluation.get("CNN", {}).get("correct_predictions", 0) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mnist-panel">
+        <h2>Training and Evaluation Graphs</h2>
+
+        <div class="mnist-graph-grid">
+
+            <div class="mnist-graph">
+                <h3>MLP Training History</h3>
+                <img src="{{ url_for('graphs', filename='mnist_mlp_training_graph.png') }}" alt="MLP training graph">
+            </div>
+
+            <div class="mnist-graph">
+                <h3>CNN Training History</h3>
+                <img src="{{ url_for('graphs', filename='mnist_cnn_training_graph.png') }}" alt="CNN training graph">
+            </div>
+
+            <div class="mnist-graph">
+                <h3>Model Comparison</h3>
+                <img src="{{ url_for('graphs', filename='mnist_model_comparison.png') }}" alt="Model comparison">
+            </div>
+
+            <div class="mnist-graph">
+                <h3>Loss Comparison</h3>
+                <img src="{{ url_for('graphs', filename='mnist_model_loss_comparison.png') }}" alt="Loss comparison">
+            </div>
+
+            <div class="mnist-graph">
+                <h3>Confusion Matrices</h3>
+                <img src="{{ url_for('graphs', filename='mnist_model_confusion_matrices.png') }}" alt="Confusion matrices">
+            </div>
+
+        </div>
+    </div>
+
+    <div class="mnist-panel">
+        <h2>Test Handwritten Digit Recognition</h2>
+
+        <form id="mnistForm">
+            <div class="mnist-upload">
+
+                <p>Upload an image containing a handwritten digit (0–9).</p>
+
+                <input
+                    type="file"
+                    id="mnistImage"
+                    name="mnist_image"
+                    accept="image/*"
+                    required
+                >
+
+                <img id="mnistPreview" class="mnist-preview" alt="Digit preview">
+
+                <button type="submit" class="mnist-button" id="mnistButton">
+                    Recognize Digit
+                </button>
+
+            </div>
+        </form>
+
+        <p id="mnistMessage" class="mnist-message">
+            Select a digit image to start prediction.
+        </p>
+
+        <div id="mnistResults" class="mnist-model-grid"></div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("mnistForm");
+    const input = document.getElementById("mnistImage");
+    const preview = document.getElementById("mnistPreview");
+    const button = document.getElementById("mnistButton");
+    const message = document.getElementById("mnistMessage");
+    const results = document.getElementById("mnistResults");
+
+    input.addEventListener("change", function () {
+
+        const file = input.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            message.textContent = "Please select a valid image.";
+            input.value = "";
+            preview.style.display = "none";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            message.textContent = "Image must be smaller than 10 MB.";
+            input.value = "";
+            preview.style.display = "none";
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+        message.textContent = "Image selected. Ready to recognize.";
+    });
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!input.files.length) {
+            message.textContent = "Please select an image.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("mnist_image", input.files[0]);
+
+        button.disabled = true;
+        button.textContent = "Recognizing...";
+        message.textContent = "Running MNIST models...";
+        results.innerHTML = "";
+
+        try {
+
+            const response = await fetch("/mnist/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || "Prediction failed.");
+            }
+
+            Object.entries(data.results).forEach(([name, result]) => {
+
+                const card = document.createElement("div");
+                card.className = "mnist-result";
+
+                const heading = document.createElement("h3");
+                heading.textContent = name;
+                card.appendChild(heading);
+
+                const digit = document.createElement("strong");
+                digit.textContent = result.prediction;
+                card.appendChild(digit);
+
+                const confidence = document.createElement("p");
+                confidence.textContent =
+                    "Confidence: " + result.confidence + "%";
+                card.appendChild(confidence);
+
+                const probabilityHeading = document.createElement("p");
+                probabilityHeading.textContent = "Digit probabilities";
+                card.appendChild(probabilityHeading);
+
+                result.probabilities.forEach((probability, index) => {
+
+                    const line = document.createElement("p");
+                    line.textContent =
+                        index + ": " + probability.toFixed(2) + "%";
+                    card.appendChild(line);
+
+                });
+
+                results.appendChild(card);
+            });
+
+            message.textContent =
+                "Recognition completed using " + data.models_used + " model(s).";
+
+            message.className = "mnist-message mnist-success";
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.className = "mnist-message mnist-error";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Recognize Digit";
+
+        }
+
+    });
+
+});
+</script>
+{% endblock %}
