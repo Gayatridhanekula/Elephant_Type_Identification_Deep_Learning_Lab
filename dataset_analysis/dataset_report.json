@@ -1,0 +1,148 @@
+{
+    "summary": {
+        "project": "Elephant Type Identification",
+        "total_images_found": 1028,
+        "valid_images_analyzed": 1028,
+        "invalid_images": 0,
+        "training_images": 841,
+        "testing_images": 187,
+        "class_counts": {
+            "train": {
+                "African": 421,
+                "Asian": 420
+            },
+            "test": {
+                "African": 97,
+                "Asian": 90
+            }
+        },
+        "duplicate_groups": 29,
+        "unique_image_dimensions": 168,
+        "file_extensions": {
+            ".jpg": 963,
+            ".jpeg": 64,
+            ".png": 1
+        }
+    },
+    "duplicate_files": [
+        [
+            "dataset\\train\\African\\af_tr107.jpg",
+            "dataset\\train\\Asian\\as_tr295.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr120.jpg",
+            "dataset\\train\\Asian\\as_tr82.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr135.jpg",
+            "dataset\\train\\Asian\\as_tr50.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr136.jpg",
+            "dataset\\train\\African\\as_tr9.jpg",
+            "dataset\\train\\Asian\\as_tr9.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr139.jpg",
+            "dataset\\train\\Asian\\as_tr272.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr150.jpg",
+            "dataset\\train\\Asian\\as_tr381.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr201.jpg",
+            "dataset\\train\\Asian\\as_tr403.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr225.jpg",
+            "dataset\\train\\Asian\\as_tr140.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr234.jpeg",
+            "dataset\\train\\Asian\\as_tr16.jpeg",
+            "dataset\\train\\Asian\\as_tr29.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr237.jpg",
+            "dataset\\train\\Asian\\as_tr166.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr243.jpg",
+            "dataset\\train\\Asian\\as_tr121.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr261.jpg",
+            "dataset\\train\\Asian\\as_tr276.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr269.jpg",
+            "dataset\\train\\Asian\\as_tr119.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr270.jpg",
+            "dataset\\test\\Asian\\as_te24.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr298.jpg",
+            "dataset\\train\\Asian\\as_tr205.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr299.jpg",
+            "dataset\\train\\Asian\\as_tr300.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr325.jpg",
+            "dataset\\train\\Asian\\as_tr325.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr338.jpg",
+            "dataset\\train\\Asian\\as_tr100.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr339.jpg",
+            "dataset\\train\\Asian\\as_tr226.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr343.jpg",
+            "dataset\\train\\Asian\\as_tr400.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr355.jpg",
+            "dataset\\train\\Asian\\as_tr98.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr358.jpg",
+            "dataset\\train\\Asian\\as_tr240.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr398.jpg",
+            "dataset\\train\\Asian\\as_tr263.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr4.jpg",
+            "dataset\\train\\Asian\\as_tr223.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr407.jpg",
+            "dataset\\train\\Asian\\as_tr404.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr420.jpg",
+            "dataset\\train\\Asian\\as_tr274.jpg"
+        ],
+        [
+            "dataset\\train\\African\\af_tr9.jpg",
+            "dataset\\train\\Asian\\as_tr321.jpg"
+        ],
+        [
+            "dataset\\test\\African\\af_te16.jpg",
+            "dataset\\test\\Asian\\as_te15.jpg"
+        ],
+        [
+            "dataset\\test\\African\\af_te56.jpg",
+            "dataset\\test\\Asian\\as_te60.jpg"
+        ]
+    ],
+    "invalid_files": []
+}

@@ -1,0 +1,21 @@
+ELEPHANT TYPE IDENTIFICATION - DATASET OVERVIEW
+=======================================================
+Total images found: 1028
+Valid images analyzed: 1028
+Invalid images: 0
+Training images: 841
+Testing images: 187
+
+CLASS DISTRIBUTION
+
+TRAIN
+African: 421
+Asian: 420
+
+TEST
+African: 97
+Asian: 90
+
+Duplicate groups: 29
+Unique image dimensions: 168
+File extensions: {'.jpg': 963, '.jpeg': 64, '.png': 1}
