@@ -1,0 +1,28 @@
+{
+    "model": "LSTM",
+    "testing_images": 189,
+    "correct_predictions": 110,
+    "accuracy": 58.2,
+    "confusion_matrix": [
+        [
+            74,
+            23
+        ],
+        [
+            56,
+            36
+        ]
+    ],
+    "class_metrics": {
+        "African": {
+            "precision": 56.92,
+            "recall": 76.29,
+            "f1_score": 65.2
+        },
+        "Asian": {
+            "precision": 61.02,
+            "recall": 39.13,
+            "f1_score": 47.68
+        }
+    }
+}

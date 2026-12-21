@@ -1,0 +1,28 @@
+{
+    "model": "GRU",
+    "testing_images": 189,
+    "correct_predictions": 128,
+    "accuracy": 67.72,
+    "confusion_matrix": [
+        [
+            79,
+            18
+        ],
+        [
+            43,
+            49
+        ]
+    ],
+    "class_metrics": {
+        "African": {
+            "precision": 64.75,
+            "recall": 81.44,
+            "f1_score": 72.15
+        },
+        "Asian": {
+            "precision": 73.13,
+            "recall": 53.26,
+            "f1_score": 61.64
+        }
+    }
+}

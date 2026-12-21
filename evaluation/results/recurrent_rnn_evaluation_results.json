@@ -1,0 +1,28 @@
+{
+    "model": "RNN",
+    "testing_images": 189,
+    "correct_predictions": 133,
+    "accuracy": 70.37,
+    "confusion_matrix": [
+        [
+            65,
+            32
+        ],
+        [
+            24,
+            68
+        ]
+    ],
+    "class_metrics": {
+        "African": {
+            "precision": 73.03,
+            "recall": 67.01,
+            "f1_score": 69.89
+        },
+        "Asian": {
+            "precision": 68.0,
+            "recall": 73.91,
+            "f1_score": 70.83
+        }
+    }
+}

@@ -1,0 +1,86 @@
+[
+    {
+        "model": "RNN",
+        "testing_images": 189,
+        "correct_predictions": 133,
+        "accuracy": 70.37,
+        "confusion_matrix": [
+            [
+                65,
+                32
+            ],
+            [
+                24,
+                68
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 73.03,
+                "recall": 67.01,
+                "f1_score": 69.89
+            },
+            "Asian": {
+                "precision": 68.0,
+                "recall": 73.91,
+                "f1_score": 70.83
+            }
+        }
+    },
+    {
+        "model": "GRU",
+        "testing_images": 189,
+        "correct_predictions": 128,
+        "accuracy": 67.72,
+        "confusion_matrix": [
+            [
+                79,
+                18
+            ],
+            [
+                43,
+                49
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 64.75,
+                "recall": 81.44,
+                "f1_score": 72.15
+            },
+            "Asian": {
+                "precision": 73.13,
+                "recall": 53.26,
+                "f1_score": 61.64
+            }
+        }
+    },
+    {
+        "model": "LSTM",
+        "testing_images": 189,
+        "correct_predictions": 110,
+        "accuracy": 58.2,
+        "confusion_matrix": [
+            [
+                74,
+                23
+            ],
+            [
+                56,
+                36
+            ]
+        ],
+        "class_metrics": {
+            "African": {
+                "precision": 56.92,
+                "recall": 76.29,
+                "f1_score": 65.2
+            },
+            "Asian": {
+                "precision": 61.02,
+                "recall": 39.13,
+                "f1_score": 47.68
+            }
+        }
+    }
+]
