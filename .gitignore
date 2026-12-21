@@ -16,3 +16,7 @@ static/uploads/
 # Dashboard backups
 dashboard_backup_before_integration/
 app_before_modern_dashboard.py
+
+# Local dataset backup and duplicate quarantine
+dataset_backup_before_restore_*/
+dataset_duplicate_quarantine/

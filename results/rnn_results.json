@@ -1,0 +1,25 @@
+{
+    "model": "Vanilla RNN",
+    "classes": [
+        "African",
+        "Asian"
+    ],
+    "total_test_images": 187,
+    "correct_predictions": 132,
+    "incorrect_predictions": 55,
+    "test_accuracy": 70.59,
+    "class_accuracies": {
+        "African": 67.01,
+        "Asian": 74.44
+    },
+    "confusion_matrix": [
+        [
+            65,
+            32
+        ],
+        [
+            23,
+            67
+        ]
+    ]
+}
